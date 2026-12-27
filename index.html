@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYK — နည်းပညာနှင့် ဖန်တီးမှု</title>
+<meta name="description" content="ZYK ၏ ကိုယ်ပိုင် portfolio — AI, Web Development, Electronics နှင့် Digital Business project များ။">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F7F2;--ink:#20211F;--lime:#C7F464;--grey:#E6E7E1;--blue:#A9C7D9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:16px/1.95 "Noto Sans Myanmar",sans-serif;color:var(--ink);background:radial-gradient(50rem 40rem at 100% 0,#A9C7D988,transparent),radial-gradient(45rem 40rem at 0 30%,#C7F46466,transparent),var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.6;font-weight:800}
+h1{font-size:clamp(2.1rem,6vw,4.4rem);margin:18px 0}
+h2{font-size:clamp(1.7rem,4.5vw,3rem);margin-bottom:32px}
+.en{font-family:Unbounded,sans-serif}
+header{position:sticky;top:12px;z-index:5;display:flex;justify-content:space-between;align-items:center;max-width:1100px;width:calc(100% - 24px);margin:12px auto 0;padding:8px 10px 8px 24px;background:#ffffffb3;backdrop-filter:blur(16px);border:1px solid #fff;border-radius:99px;box-shadow:0 10px 30px #20211f14}
+nav{display:flex;gap:4px}
+nav a{padding:4px 14px;border-radius:99px}
+nav a:hover,nav a.on{background:var(--ink);color:var(--lime)}
+#menu{display:none}
+button,.btn{font:600 .95rem "Noto Sans Myanmar",sans-serif;border:1px solid var(--ink);border-radius:99px;background:none;color:inherit;padding:10px 24px;cursor:pointer;display:inline-block;transition:.25s}
+.btn.lime{background:var(--ink);color:var(--lime)}
+.btn:hover,button:hover{transform:translateY(-3px);box-shadow:0 8px 20px #20211f33}
+section{padding:96px 24px;max-width:1148px;margin:auto}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center;min-height:88vh}
+.status{display:inline-block;background:#fff;border-radius:99px;padding:4px 18px}
+.status:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#6a9a00;margin-right:8px;box-shadow:0 0 0 5px var(--lime)}
+.art{position:relative;aspect-ratio:4/5;border-radius:200px 200px 32px 32px;background:var(--ink);overflow:hidden}
+.art i{position:absolute;display:block;border-radius:50%}
+.art b{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-size:clamp(3.5rem,8vw,6.5rem);color:var(--bg)}
+.c{width:62%;aspect-ratio:1;left:19%;top:14%;background:radial-gradient(circle at 30% 30%,#fff,var(--lime) 35%,var(--blue) 75%,#20211f);box-shadow:0 0 90px #C7F46455;animation:float 6s ease-in-out infinite}
+.q{width:92%;height:24%;left:4%;top:29%;border:2px solid var(--lime);transform:rotate(-18deg)}
+.s{width:18px;height:18px;right:14%;top:20%;background:var(--lime);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -16px}}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.box{grid-column:span 4;padding:28px;border-radius:24px;background:#ffffffbf;border:1px solid #fff;box-shadow:0 8px 30px #20211f0f;transition:transform .3s,box-shadow .3s,opacity .6s}
+.box:hover{box-shadow:0 20px 45px #20211f26}
+.w6{grid-column:span 6}.w8{grid-column:span 8}.w12{grid-column:span 12}
+.lime{background:var(--lime)}.blue{background:var(--blue)}.dark{background:var(--ink);color:var(--bg)}
+small{opacity:.75}.box button{margin-top:18px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+li{padding:24px;border-radius:24px;background:#fff;border-top:6px solid var(--lime)}
+.vision{background:var(--ink);color:var(--bg);border-radius:40px;width:calc(100% - 24px);text-align:center;padding:100px 28px}
+.vision h2{color:var(--lime)}
+footer{margin:12px;padding:56px 24px;border-radius:40px;background:var(--lime);text-align:center}
+footer b{font-size:clamp(4rem,18vw,12rem);line-height:1.2;display:block}
+dialog{margin:auto;max-width:90%;width:420px;padding:30px;border:0;border-radius:28px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#20211f99;backdrop-filter:blur(6px)}
+.js .rv{opacity:0;transform:translateY(20px);transition:.6s}
+.js .rv.show{opacity:1;transform:none}
+.js .box.rv.show:hover{transform:translateY(-6px)}
+#cur{position:fixed;width:28px;height:28px;margin:-14px;border-radius:50%;background:var(--lime);mix-blend-mode:multiply;pointer-events:none;z-index:9;left:-50px;top:-50px}
+@media(max-width:860px){#menu{display:block}nav{display:none;position:absolute;top:110%;left:0;right:0;flex-direction:column;background:#fff;border-radius:24px;padding:14px}nav.open{display:flex}.hero{grid-template-columns:1fr}section{padding:64px 18px}.box{grid-column:span 12}}
+@media(hover:none){#cur{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* liquid glass */
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Myanmar",sans-serif;background:radial-gradient(28rem 28rem at 90% 8%,#A9C7D9,transparent 70%),radial-gradient(30rem 30rem at 5% 35%,#C7F464bb,transparent 70%),radial-gradient(32rem 32rem at 85% 65%,#c9d9ffaa,transparent 70%),radial-gradient(30rem 30rem at 10% 90%,#A9C7D9cc,transparent 70%),var(--bg);background-attachment:fixed}
+header,.box,li,.btn,button,.status,dialog,nav a.on,nav a:hover{background:linear-gradient(135deg,#ffffffa6,#ffffff33);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid #ffffffcc;box-shadow:inset 0 1px 1px #fff,inset 0 -8px 16px #ffffff40,0 10px 30px #20211f1a;color:var(--ink)}
+li{border-top:4px solid var(--lime)}
+.box.lime,.btn.lime{background:linear-gradient(135deg,#C7F464ee,#C7F46466)}
+.box.blue{background:linear-gradient(135deg,#A9C7D9ee,#A9C7D955)}
+.box.dark{background:linear-gradient(135deg,#20211fee,#20211fb3);border-color:#ffffff40;box-shadow:inset 0 1px 1px #ffffff66,0 14px 34px #20211f40;color:var(--bg)}
+.box.dark button{color:var(--bg);background:#ffffff26;box-shadow:inset 0 1px 1px #ffffff80}
+.btn,button{position:relative;min-height:46px;transition:transform .35s cubic-bezier(.3,1.8,.5,1),box-shadow .3s}
+.btn:active,button:active{transform:scale(.94)}
+.box{position:relative;overflow:hidden;border-radius:30px}
+.box:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px at var(--x,20%) var(--y,0),#ffffff73,transparent);opacity:.5}
+.box:hover:after{opacity:1}
+header nav a{border:1px solid transparent}
+@media(max-width:860px){nav{background:#fffffff2}}
+.btn.lime,.btn.lime:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"></div>
+<header>
+<a class="en" href="#home">ZYK</a>
+<button id="menu" aria-expanded="false">မီနူး</button>
+<nav><a href="#about">အကြောင်း</a><a href="#skills">စိတ်ဝင်စားမှု</a><a href="#work">လက်ရာများ</a><a href="#journey">ခရီးလမ်း</a><a href="#contact">ဆက်သွယ်ရန်</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+<div>
+<p class="status">လေ့လာနေဆဲ • ဖန်တီးနေဆဲ</p>
+<h1>မင်္ဂလာပါ။<br>ကျွန်တော် ZYK ပါ။</h1>
+<h3>နည်းပညာ၊ ဖန်တီးမှုနဲ့ အနာဂတ်ကို စိတ်ဝင်စားတဲ့ လူငယ်တစ်ယောက်။</h3>
+<p>စိတ်ကူးတွေကို လက်တွေ့အကောင်အထည်ဖော်ပြီး တစ်နေ့ထက်တစ်နေ့ ပိုကောင်းတဲ့အရာတွေကို ဖန်တီးနေပါတယ်။</p><br>
+<a class="btn lime" href="#about">ကျွန်တော့်အကြောင်း</a> <a class="btn" href="#work">ကျွန်တော့်လက်ရာများ</a>
+</div>
+<div class="art" aria-hidden="true"><i class="c"></i><i class="q"></i><i class="s"></i><b class="en">ZYK</b></div>
+</section>
+
+<section id="about">
+<h2>ကျွန်တော့်အကြောင်း</h2>
+<div class="grid rv">
+<div class="box w8">ကျွန်တော်ဟာ နည်းပညာနဲ့ ဖန်တီးမှုကို စိတ်ဝင်စားပြီး စိတ်ကူးတွေကို လက်တွေ့အကောင်အထည်ဖော်ဖို့ ကြိုးစားနေသူတစ်ယောက်ပါ။ AI, Web Development, Electronics နဲ့ Digital Business နယ်ပယ်တွေမှာ လေ့လာစမ်းသပ်ပြီး ကိုယ်ပိုင် Project တွေကို တည်ဆောက်နေပါတယ်။</div>
+<div class="box lime"><h3>ခံယူချက်</h3>အတွေးအခေါ်တစ်ခုကနေ အနာဂတ်တစ်ခုကို ဖန်တီးမယ်။</div>
+<div class="box w6 blue"><h3>စိတ်ဝင်စားမှု</h3>AI၊ Web၊ Electronics နဲ့ Digital Business</div>
+<div class="box w6"><h3>ရည်မှန်းချက်</h3>လူတွေအတွက် တန်ဖိုးရှိတဲ့ ထုတ်ကုန်တွေ ဖန်တီးနိုင်ဖို့</div>
+</div>
+</section>
+
+<section id="skills">
+<h2>လေ့လာနေတဲ့ နယ်ပယ်များ</h2>
+<div class="grid rv">
+<div class="box w8 dark"><h3>AI &amp; Artificial Intelligence</h3>AI ကို လက်တွေ့အသုံးချနည်း</div>
+<div class="box lime"><h3>Web Development</h3>Website တည်ဆောက်ခြင်း</div>
+<div class="box"><h3>HTML / CSS / JavaScript</h3>Web ရဲ့ အခြေခံများ</div>
+<div class="box blue"><h3>Electronics &amp; Technology</h3>ပစ္စည်းများ စမ်းသပ်ခြင်း</div>
+<div class="box"><h3>Digital Business</h3>Online လုပ်ငန်း</div>
+<div class="box w6"><h3>Creative Problem Solving</h3>ပြဿနာကို ရှုထောင့်သစ်နဲ့ ဖြေရှင်းခြင်း</div>
+<div class="box w6 lime"><h3>UI/UX Design</h3>သုံးရလွယ်ပြီး လှပအောင် ဒီဇိုင်းဆွဲခြင်း</div>
+<div class="box w12 blue"><h3>Entrepreneurship</h3>စိတ်ကူးကို လုပ်ငန်းအဖြစ် ပြောင်းလဲခြင်း</div>
+</div>
+</section>
+
+<section id="work">
+<h2>ကျွန်တော် ဖန်တီးထားတဲ့အရာများ</h2>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="journey">
+<h2>ကျွန်တော့်ရဲ့ ခရီးလမ်း</h2>
+<ol>
+<li class="rv"><h3>စတင်လေ့လာခြင်း</h3>စပ်စုချင်စိတ်ကနေ စခဲ့တယ်။</li>
+<li class="rv"><h3>နည်းပညာကို စမ်းသပ်ခြင်း</h3>ကိုယ်တိုင် လုပ်ကြည့်ပြီး နားလည်အောင် ကြိုးစားတယ်။</li>
+<li class="rv"><h3>ကိုယ်ပိုင် Project များတည်ဆောက်ခြင်း</h3>စိတ်ကူးတွေကို လက်တွေ့ပုံဖော်တယ်။</li>
+<li class="rv"><h3>အတွေ့အကြုံများမှ သင်ယူခြင်း</h3>အမှားတိုင်းကို သင်ခန်းစာယူတယ်။</li>
+<li class="rv"><h3>အနာဂတ်အတွက် တိုးတက်ခြင်း</h3>ဆက်လေ့လာ၊ ဆက်ဖန်တီးနေဦးမယ်။</li>
+</ol>
+</section>
+
+<section class="vision">
+<h2>အိပ်မက်တွေကို စိတ်ကူးထဲမှာပဲ မထားဘူး။ လက်တွေ့ဖန်တီးမယ်။</h2>
+<p>ကျွန်တော့်ရဲ့ ရည်မှန်းချက်က နည်းပညာကို အသုံးချပြီး တန်ဖိုးရှိတဲ့ ထုတ်ကုန်တွေနဲ့ ဝန်ဆောင်မှုတွေကို ဖန်တီးနိုင်သူတစ်ယောက် ဖြစ်လာဖို့ပါ။</p>
+</section>
+
+<section id="contact">
+<h2>ဆက်သွယ်လိုပါသလား?</h2>
+<div class="grid" id="links"></div>
+</section>
+</main>
+<footer><b class="en">ZYK</b><p>ဖန်တီးမှုတိုင်းမှာ ရည်ရွယ်ချက်တစ်ခုရှိတယ်။</p><small>Copyright © 2026 ZYK. All Rights Reserved.</small></footer>
+<dialog id="dlg"><h3></h3><p></p><p>Project link မထည့်ရသေးပါ။</p><form method="dialog"><button>ပိတ်မယ်</button></form></dialog>
+<script>
+// ဒီနေရာမှာ ကိုယ့် link အစစ်တွေ ထည့်ပါ ("" ဆိုရင် မထည့်ရသေး)
+const contacts={Facebook:"",Telegram:"",Viber:"",Email:"zyk138707@gmail.com"};
+// [အမည်, ဖော်ပြချက်, အမျိုးအစား, အခြေအနေ, ပုံစံ, link]
+const projects=[
+["ZYK AI","ကိုယ်ပိုင် AI Assistant Project","AI","တည်ဆောက်ဆဲ","w8 dark",""],
+["ZYK Mobile POS","အရောင်းစာရင်းစနစ်","Business App","တည်ဆောက်ဆဲ","lime",""],
+["ZYK Curtains AI","AI ခန်းစီးဒီဇိုင်း Project","AI Design","လေ့လာဆဲ","blue",""],
+["ZYK Power Bank","ကိုယ်ပိုင် Electronics Brand","Electronics","လေ့လာဆဲ","w8",""],
+["ZYK Coding Academy","Coding လေ့လာရေး Project","Education","တည်ဆောက်ဆဲ","w6 lime",""],
+["ZYK AI Website","AI Web Experiment","Web","လေ့လာဆဲ","w6",""]];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+projects.forEach(([n,d,c,s,k,u])=>{
+const a=document.createElement("article");a.className="box rv "+k;
+a.innerHTML=`<small>${c} | ${s}</small><h3>${n}</h3><p>${d}</p><button>Project ကြည့်မယ်</button>`;
+a.querySelector("button").onclick=()=>{if(u)return open(u,"_blank","noopener");$("#dlg h3").textContent=n;$("#dlg p").textContent=d+" ("+s+")";$("#dlg").showModal()};
+$("#cards").append(a)});
+for(const[n,u]of Object.entries(contacts)){
+const a=document.createElement("a");a.className="box w6";a.textContent=n=="Email"?"Gmail: "+u:u?n:n+" (မကြာမီ)";
+if(u)a.href=n=="Email"?"mailto:"+u:u;
+$("#links").append(a)}
+$("#menu").onclick=()=>$("#menu").setAttribute("aria-expanded",$("nav").classList.toggle("open"));
+$$("nav a").forEach(a=>a.onclick=()=>{$("nav").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)});
+if("IntersectionObserver"in window){
+document.documentElement.classList.add("js");
+const r=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("show")));
+$$(".rv").forEach(e=>r.observe(e));
+const v=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&$$("nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+e.target.id))),{rootMargin:"-45% 0px -50%"});
+$$("section[id]").forEach(s=>v.observe(s))}
+addEventListener("pointermove",e=>{if(e.pointerType=="mouse"){$("#cur").style.left=e.clientX+"px";$("#cur").style.top=e.clientY+"px"}});
+addEventListener("pointermove",e=>{const b=e.target.closest(".box");if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty("--x",e.clientX-r.left+"px");b.style.setProperty("--y",e.clientY-r.top+"px")});
+</script>
+</body>
+</html>
